@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Peter Bray - Vascular & Endovascular Surgeon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .medical-gradient {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(30, 60, 114, 0.95), rgba(42, 82, 152, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><g fill-opacity="0.1"><circle fill="%23fff" cx="200" cy="100" r="80"/><circle fill="%23fff" cx="800" cy="400" r="100"/><circle fill="%23fff" cx="1000" cy="200" r="60"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #60a5fa;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .logo-container {
+            background: white;
+            border-radius: 50%;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .contact-icon {
+            transition: all 0.3s ease;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            color: #667eea;
+        }
+
+        .specialty-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-left: 4px solid #667eea;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="logo-container">
+                        <svg class="w-12 h-12" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="45" fill="#1e3c72"/>
+                            <path d="M50 20 L50 80 M20 50 L80 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="50" cy="50" r="8" fill="white"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Dr Peter Bray</h1>
+                        <p class="text-sm text-gray-600">Vascular Solutions</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#conditions" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Conditions</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-6 py-4 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#about" class="block text-gray-700 hover:text-blue-600">About</a>
+                <a href="#conditions" class="block text-gray-700 hover:text-blue-600">Conditions</a>
+                <a href="#contact" class="block text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="container mx-auto px-6 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white fade-in">
+                    <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Expert Vascular Care<br>
+                        <span class="text-blue-300">You Can Trust</span>
+                    </h2>
+                    <p class="text-xl mb-8 text-gray-200 leading-relaxed">
+                        MBBS(UWA) FRACS(Vascular)<br>
+                        Vascular and Endovascular Surgeon in Subiaco
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-blue-300 text-xl"></i>
+                            <span class="text-lg">Complex Aortic Intervention</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-blue-300 text-xl"></i>
+                            <span class="text-lg">Advanced Peripheral Vascular Disease Care</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-blue-300 text-xl"></i>
+                            <span class="text-lg">Comprehensive Venous & Arterial Treatment</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Book an Appointment
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                <div class="floating">
+                    <div class="bg-white rounded-2xl shadow-2xl p-8 transform hover:scale-105 transition-all duration-300">
+                        <img src="Dr_Peter_Bray.jpg" alt="Dr Peter Bray" class="rounded-xl w-full shadow-lg">
+                        <div class="mt-6 text-center">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Dr Peter Bray</h3>
+                            <p class="text-gray-600 mb-4">Vascular & Endovascular Surgeon</p>
+                            <div class="flex justify-center space-x-4">
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold text-blue-600">20+</p>
+                                    <p class="text-sm text-gray-600">Years Experience</p>
+                                </div>
+                                <div class="border-l border-gray-300"></div>
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold text-blue-600">★★★★★</p>
+                                    <p class="text-sm text-gray-600">Patient Care</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <i class="fas fa-chevron-down text-white text-3xl animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-4 section-title">About Dr Peter Bray</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-3xl mx-auto text-lg">
+                Compassionate, patient-focused care with expertise in vascular medicine
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl shadow-lg text-center">
+                    <div class="bg-blue-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user-md text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Expertise</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Specialized in complex aortic intervention and advanced care for peripheral vascular disease with comprehensive training and experience.
+                    </p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl shadow-lg text-center">
+                    <div class="bg-purple-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Compassionate Care</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Healthcare should never feel rushed. I provide patient-focused care, taking time to understand your concerns and explain all options.
+                    </p>
+                </div>
+                <div class="card-hover bg-gradient-to-br from-green-50 to-teal-50 p-8 rounded-2xl shadow-lg text-center">
+                    <div class="bg-green-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-stethoscope text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Comprehensive</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Diagnose and manage all venous, arterial and cerebrovascular conditions with state-of-the-art treatment options.
+                    </p>
+                </div>
+            </div>
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-12 text-white shadow-2xl">
+                <blockquote class="text-2xl md:text-3xl font-light text-center leading-relaxed">
+                    "Healthcare should never feel rushed. Peter provides compassionate, patient-focused care, taking the time to understand your concerns, carefully evaluate your condition and clearly explain all of your treatment options, ensuring you have the information you need to make informed decisions about your health."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conditions Section -->
+    <section id="conditions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-4 section-title">Conditions Treated</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-3xl mx-auto text-lg">
+                Comprehensive diagnosis and treatment for all vascular conditions
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-heartbeat text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Arterial Conditions</h3>
+                    <p class="text-gray-600">Comprehensive care for arterial diseases including peripheral arterial disease and aneurysms.</p>
+                </div>
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-procedures text-4xl text-purple-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Venous Conditions</h3>
+                    <p class="text-gray-600">Expert treatment for venous insufficiency, deep vein thrombosis, and related conditions.</p>
+                </div>
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-lungs text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Varicose Veins</h3>
+                    <p class="text-gray-600">Modern minimally invasive treatments for varicose veins with excellent cosmetic results.</p>
+                </div>
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-brain text-4xl text-red-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Cerebrovascular</h3>
+                    <p class="text-gray-600">Specialized care for carotid artery disease and stroke prevention.</p>
+                </div>
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-shield-alt text-4xl text-yellow-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Complex Aortic</h3>
+                    <p class="text-gray-600">Advanced endovascular and open surgical treatment for aortic conditions.</p>
+                </div>
+                <div class="specialty-card bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <i class="fas fa-walking text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Peripheral Vascular</h3>
+                    <p class="text-gray-600">Comprehensive management of peripheral vascular disease and circulation issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-4 section-title">Contact & Location</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-3xl mx-auto text-lg">
+                Schedule your appointment today at our Subiaco location
+            </p>
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="space-y-8">
+                    <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-map-marker-alt text-3xl text-blue-600 contact-icon mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Location</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    North One Specialist Centre<br>
+                                    Unit 109 / 9 Salvado Road<br>
+                                    Subiaco, WA<br><br>
+                                    PO Box 1237<br>
+                                    West Leederville WA 6901
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-phone-alt text-3xl text-purple-600 contact-icon mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Phone & Fax</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    <strong>Phone:</strong> 08 9287 7400<br>
+                                    <strong>Fax:</strong> 08 9287 7470
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-green-50 to-teal-50 p-8 rounded-2xl shadow-lg">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-envelope text-3xl text-green-600 contact-icon mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Email</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    <a href="mailto:admin@vascularsolutions.com.au" class="text-blue-600 hover:text-blue-800 transition-colors">
+                                        admin@vascularsolutions.com.au
+                                    </a><br><br>
+                                    <strong>Healthlink:</strong> drpebray
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="card-hover bg-gradient-to-br from-yellow-50 to-orange-50 p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-calendar-check text-yellow-600 mr-3"></i>
+                            Book an Appointment
+                        </h3>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            Ready to take the next step in your vascular health? Contact our office to schedule your consultation with Dr Peter Bray.
+                        </p>
+                        <a href="tel:0892877400" class="inline-block w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg text-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            Call Now: 08 9287 7400
+                        </a>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-red-50 to-pink-50 p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-info-circle text-red-600 mr-3"></i>
+                            Patient Information
+                        </h3>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            For comprehensive patient information and resources:
+                        </p>
+                        <a href="#" class="inline-block text-blue-600 hover:text-blue-800 font-semibold transition-colors">
+                            ANZSVS Patient Information
+                            <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                    <div class="bg-gradient-to-r from-gray-800 to-gray-900 p-8 rounded-2xl shadow-lg text-white">
+                        <h3 class="text-xl font-bold mb-4">Office Hours</h3>
+                        <div class="space-y-2 text-gray-300">
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                            <p>Saturday - Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="medical-gradient text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="logo-container">
+                            <svg class="w-10 h-10" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="#1e3c72"/>
+                                <path d="M50 20 L50 80 M20 50 L80 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="50" cy="50" r="8" fill="white"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Dr Peter Bray</h3>
+                            <p class="text-sm text-blue-200">Vascular Solutions</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-100 leading-relaxed">
+                        Expert vascular and endovascular care in Subiaco, Western Australia.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-blue-100 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-blue-100 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#conditions" class="text-blue-100 hover:text-white transition-colors">Conditions</a></li>
+                        <li><a href="#contact" class="text-blue-100 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><i class="fas fa-phone mr-2"></i> 08 9287 7400</li>
+                        <li><i class="fas fa-envelope mr-2"></i> admin@vascularsolutions.com.au</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Unit 109 / 9 Salvado Road, Subiaco</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 pt-8 text-center">
+                <p class="text-blue-100 mb-4">
+                    <a href="#" class="hover:text-white transition-colors mx-2">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-white transition-colors mx-2">Terms and Conditions</a>
+                </p>
+                <p class="text-blue-200">
+                    © 2026 Dr Peter Bray - Vascular Solutions. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-xl');
+            } else {
+                navbar.classList.remove('shadow-xl');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            observer.observe(card);
+        });
+
+        // Add staggered animation delay to cards
+        document.querySelectorAll('.specialty-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
